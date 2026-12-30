@@ -76,17 +76,18 @@ and larger changes should be discussed with maintainers first.
 
 ### Staged adoption
 
-Merge this policy proposal first, then review the shared implementation in
-[kubescape/workflows#110](https://github.com/kubescape/workflows/pull/110).
-After that review and merge, validate the workflow in
-[kubescape/kubevuln#1270](https://github.com/kubescape/kubevuln/pull/1270).
-Keep other repositories disabled until maintainers accept the pilot.
+Review the policy first, then the [shared action](https://github.com/kubescape/workflows/pull/123).
+Once the action is merged, pin both callers to the reviewed commit on
+`kubescape/workflows` main. Validate the change in
+[kubevuln](https://github.com/kubescape/kubevuln/pull/1362) before enabling it in
+[kubescape](https://github.com/kubescape/kubescape/pull/5743).
+Keep other repositories on their existing settings.
 This proposal does not install or activate a caller workflow.
 Automatic reviews remain enabled as part of the normal maintainer routine.
 
 ### Triage and assignment
 
-**Kubevuln pilot** (once enabled in `kubescape/kubevuln`)
+**Assignment pilot** (once enabled in `kubescape/kubevuln` and `kubescape/kubescape`)
 
 - Once `status: needs-triage` is removed, anyone can use `/assign-me` or
   `/assign @user` on an unassigned issue.
@@ -94,7 +95,8 @@ Automatic reviews remain enabled as part of the normal maintainer routine.
   themselves or someone else. A successful assignment removes the label.
   The same rules apply to assignments made through GitHub.
 - Each contributor can hold **five active issue assignments** and author
-  **five open PRs** in kubevuln. The two limits are independent. Drafts count.
+  **five open PRs** in each repository. Count issues and PRs separately.
+  Work in one repository does not use slots in the other. Drafts count.
   The check counts open PRs created since policy activation in PR number
   order. A sixth PR fails the check until an earlier PR closes or merges.
   Exceeding the limit alone does not close a PR.
