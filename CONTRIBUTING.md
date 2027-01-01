@@ -76,12 +76,17 @@ and larger changes should be discussed with maintainers first.
 
 ### Staged adoption
 
-Merge this policy proposal first, then review the shared implementation in
-[kubescape/workflows#110](https://github.com/kubescape/workflows/pull/110).
-After that review and merge, validate the workflow in
-[kubescape/kubevuln#1270](https://github.com/kubescape/kubevuln/pull/1270).
-Keep other repositories disabled until maintainers accept the pilot.
-This proposal does not install or activate a caller workflow.
+The [assignment pilot](https://github.com/kubescape/workflows/blob/main/docs/contribution-policy.md#assignment-pilot)
+is off by default. Merging this policy leaves each repository's current rules in place.
+
+1. After governance approval, pin the shared action in `kubescape/kubevuln`
+   to a reviewed commit on the `main` branch of `kubescape/workflows`.
+   Set `assignment-pilot: 'true'` and keep the existing `CONTRIBUTION_POLICY_START`.
+2. Validate the pilot in kubevuln. Once maintainers accept the results,
+   enable it in `kubescape/kubescape` using the same commit and a separate
+   UTC value for `CONTRIBUTION_POLICY_START`.
+
+Leave `assignment-pilot` unset in all other repositories.
 Automatic reviews remain enabled as part of the normal maintainer routine.
 
 ### Triage and assignment
@@ -92,16 +97,9 @@ For automated checks, **triager** means GitHub Triage access and
 
 **Assignment pilot**
 
-Merging this policy leaves each repository's current rules in place.
 If `CONTRIBUTION_POLICY_START` is unset or in the future, follow the
-existing process above. Once the policy is active, the default rules
-below apply unless the repository's workflow sets `assignment-pilot: 'true'` on the
-[shared action](https://github.com/kubescape/workflows/pull/123).
-
-Only [kubescape/kubevuln](https://github.com/kubescape/kubevuln/pull/1362)
-and [kubescape/kubescape](https://github.com/kubescape/kubescape/pull/5743)
-can opt in. Pin both workflows to the same reviewed commit on
-`kubescape/workflows` main and validate the pilot in kubevuln first.
+existing process above. Once the policy is active, the default rules below
+apply unless the repository has [enabled the pilot](#staged-adoption).
 
 - Once `status: needs-triage` is removed, anyone can use `/assign-me` or
   `/assign @user` on an unassigned issue.
@@ -109,14 +107,16 @@ can opt in. Pin both workflows to the same reviewed commit on
   themselves or someone else. A successful assignment clears the label
   unless someone has since reopened triage.
   The same rules apply to assignments made through GitHub.
-- Each contributor can hold **five active issue assignments** and author
-  **five open PRs** in each repository. Count issues and PRs separately.
-  The bot releases an assignment made since activation if reopening the
-  issue would exceed a limit. Each repository counts its own work.
-  Drafts count toward the PR limit.
-  The check counts open PRs created since policy activation in PR number
-  order. A sixth PR fails the check until an earlier PR closes or merges.
-  Exceeding the limit alone does not close a PR.
+
+The pilot sets two independent limits per contributor in each repository.
+
+- **Five active issue assignments.** The limit of two per beginner label
+  still applies. When reopening an issue would put you over either limit,
+  the bot releases your assignment if it began on or after policy activation.
+- **Five open PRs.** The check counts open PRs created since policy activation
+  in PR number order. Drafts and PRs with failing checks count. A sixth PR
+  fails the check until an earlier PR closes or merges. Exceeding the limit
+  alone does not close a PR.
 
 **Default rules without the pilot**
 
